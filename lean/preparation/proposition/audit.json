@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero steps the index type has one element and the allowed height range includes the initial height two.",
+      "clause": "walk-domain",
+      "conclusion": "The finite height box includes every walk allowed by the source and contributes exactly one function for each qualifying height sequence.",
+      "definitions": "The positions are represented by a finite index type and the heights are natural numbers. The walk count is the cardinality of the filtered set of height functions.",
+      "dependencies": "The representation uses Mathlib finite function enumeration, natural numbers, and finite-set filtering and cardinality.",
+      "hypotheses": "Each prefix can rise by at most one per step from height two. Its height is at most two plus its prefix length, which fits inside the enumerated range.",
+      "nonvacuity": "The walk that increases at every step is allowed at every natural step count and reaches the upper bound at its final coordinate.",
+      "quantifiers": "The step count ranges over all natural numbers. Each walk is indexed from zero through the step count, so its length is one more than that count.",
+      "scope_and_credit": "The height-sequence definition appears in the Name field of OEIS A026010. Clark Kimberling is the credited sequence contributor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-step case has no adjacent pairs and retains its initial height. A fall from height zero cannot satisfy the natural-number step condition.",
+      "clause": "walk-conditions",
+      "conclusion": "The disjunction encodes absolute difference one over integer heights through either a rise or a fall by one.",
+      "definitions": "The two embeddings of each step index select the previous and current coordinates of the corresponding adjacent pair.",
+      "dependencies": "The step predicate uses only the natural-number equalities and the adjacent embeddings of the finite index type.",
+      "hypotheses": "The first height is two. One of the two adjacent heights must be the other plus one, and the natural codomain enforces nonnegativity.",
+      "nonvacuity": "At one step, the possible next heights are one and three. Each is attained by exactly one of the two step directions.",
+      "quantifiers": "For a fixed natural step count, the adjacent-pair condition is checked at every element of the finite type with that many indices.",
+      "scope_and_credit": "The start height, unit steps and nonnegative heights all come from the Name field that defines the OEIS sequence used by Wiseman.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least prescribed total is two. Its ordered compositions are the single part two and the list of two ones.",
+      "clause": "composition-domain",
+      "conclusion": "The count uses compositions of the step count plus two, including different orders of the same parts as distinct compositions.",
+      "definitions": "Mathlib compositions represent ordered lists of positive parts with the prescribed total. The list of blocks records the parts in order.",
+      "dependencies": "Mathlib supplies the finite type of compositions of a fixed total and the indexed list of blocks for each composition.",
+      "hypotheses": "Every part is positive and the total is fixed by the composition type. The parity filter gives the additional condition for counting a composition.",
+      "nonvacuity": "For every prescribed total, the composition consisting entirely of ones qualifies for the parity condition and contributes a counted object.",
+      "quantifiers": "For each natural step count, the right-hand side ranges over all compositions of the total obtained by adding two to that count.",
+      "scope_and_credit": "Wiseman’s original conjecture specifies integer compositions of the step count plus two. His worked list includes several orders of the same parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A composition with no even parts has both counts zero. A composition with exactly one even part has counts zero and one.",
+      "clause": "position-parity",
+      "conclusion": "The two filtered cardinalities are compared for equality. Their order is immaterial because equality is symmetric.",
+      "definitions": "A block is even when its remainder modulo two is zero. A zero-based even index represents a one-based odd position, and an odd index represents an even position.",
+      "dependencies": "Finite index types distinguish repeated blocks by their position. Finite-set filters and natural remainders implement the two counts.",
+      "hypotheses": "The first part is at position one. Each filter requires an even block and then selects one of the two position parities.",
+      "nonvacuity": "The source example counts one, two, two and omits two, one, two. The former has one even part in each parity and the latter has both at odd positions.",
+      "quantifiers": "For each composition, both counted sets range over all indices of its own block list and each qualifying occurrence is counted once.",
+      "scope_and_credit": "The even-part balance comes from Wiseman’s March 2018 comment and its worked example for the total five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero steps, there is one starting-height sequence and one balanced composition of two, namely the two ones.",
+      "clause": "all-index-equality",
+      "conclusion": "The Lean target is the positive equality asked by the conjecture. The fixed upstream result proves this same universal equality.",
+      "definitions": "The left side counts nonnegative unit-step walks starting at two and the right side counts compositions of the step count plus two filtered by positional balance.",
+      "dependencies": "The target uses only the two finite counts built from Mathlib. The cited upstream theorem proves the equality of those same definitions.",
+      "hypotheses": "The proposition has no additional condition on the step count. The source’s report of checking through nineteen is a record of computational evidence.",
+      "nonvacuity": "The definitions give populated counting families at every index via the increasing walk and the composition with all parts one.",
+      "quantifiers": "The conclusion universally quantifies over natural step counts, including zero as specified by the OEIS starting index.",
+      "scope_and_credit": "Gus Wiseman proposed the conjecture, Clark Kimberling is credited for the sequence, and the fixed Trureturing declaration is the later formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1a786e4a010aa654cc747e48a4e9aa03f7d83c66c9b3b2b0f10c533de56b338",
+  "repository": "lean4human/L4H-20261211-224845-8BA5-BalancedCompositionsAndNonnegativeWalksFromHeightTwo",
+  "reviewer_operation": "site-review-Wj9IFDW6JBLXzAAxqQ7SZeOFzoE9DvrLmYh4YFxBk44",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Name field, the zero offset, and Wiseman’s signed conjecture comment together determine the two counted families and the full index range. The frozen target includes the initial height, nonnegative heights, every adjacent unit step, the positive ordered parts with the specified sum, and the count of even occurrences in each position parity. The worked example confirms the occurrence interpretation. The separate Mathar recurrence addresses a different assertion about the same sequence.",
+  "source_digest": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8",
+  "target_id": "proposition"
+}

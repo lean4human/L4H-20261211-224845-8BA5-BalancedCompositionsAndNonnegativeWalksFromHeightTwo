@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ count the sequences $s_0,\\ldots,s_n$ of nonnegative integers",
+      "id": "walk-domain",
+      "lean_fragment": "  let walkCount (n : ℕ) : ℕ :=\n    ((Fintype.piFinset (fun _ : Fin (n + 1) => Finset.range (n + 3))).filter\n      (fun v => v 0 = 2 ∧ ∀ i : Fin n,\n        v i.succ + 1 = v i.castSucc ∨ v i.castSucc + 1 = v i.succ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $s_0=2$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$.",
+      "id": "walk-conditions",
+      "lean_fragment": "      (fun v => v 0 = 2 ∧ ∀ i : Fin n,\n        v i.succ + 1 = v i.castSucc ∨ v i.castSucc + 1 = v i.succ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer composition of $n+2$ is an ordered list of positive integers with sum $n+2$.",
+      "id": "composition-domain",
+      "lean_fragment": "  let balancedCompositionCount (m : ℕ) : ℕ :=\n    ((Finset.univ : Finset (Composition m)).filter (fun c =>\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 0)).card =\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 1)).card)).card\n  ∀ n : ℕ, walkCount n = balancedCompositionCount (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose even parts occur equally often at even and odd positions",
+      "id": "position-parity",
+      "lean_fragment": "    ((Finset.univ : Finset (Composition m)).filter (fun c =>\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 0)).card =\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 1)).card)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ equal to the number of integer compositions of $n+2$ whose even parts occur equally often at even and odd positions, for every $n\\ge 0$?",
+      "id": "all-index-equality",
+      "lean_fragment": "  ∀ n : ℕ, walkCount n = balancedCompositionCount (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abd032a23420b22f5480ddeb81375b8314f15a91",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses both counts as finite cardinalities and asserts their equality for every nonnegative step count. The sum of the parts is two more than the step count.",
+      "credit": "Clark Kimberling is credited for the sequence. Gus Wiseman proposed the balanced-composition interpretation on March 17, 2018, and supplied the worked example. Trureturing proved the full identity in Lean.",
+      "motivation": "The conjecture connects the counts of nonnegative unit-step walks starting at height two and ordered sums whose even parts occur equally often in odd and even positions.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ count the sequences $s_0,\\ldots,s_n$ of nonnegative integers with $s_0=2$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$.\n\nIs $a(n)$ equal to the number of integer compositions of $n+2$ whose even parts occur equally often at even and odd positions, for every $n\\ge 0$?",
+      "title": "Wiseman’s conjecture on balanced compositions and nonnegative walks"
+    },
+    "zh": {
+      "contribution": "Lean 用两个有限集合的基数表达计数，并断言等式对每个非负步数成立。整数合成的各部分之和比步数大二。",
+      "credit": "数列条目署名克拉克·金伯林。古斯·维斯曼于二〇一八年三月十七日提出平衡整数合成的计数解释，并给出算例。Trureturing 在 Lean 中证明了完整的恒等式。",
+      "motivation": "这条猜想联系了从高度二出发的非负单位步游走与平衡整数合成的计数。平衡条件要求偶数部分在奇数位置和偶数位置出现的次数相同。",
+      "statement": "对每个非负整数 $n$，令 $a(n)$ 为满足 $s_0=2$ 且对所有 $1\\le i\\le n$ 均有 $|s_i-s_{i-1}|=1$ 的非负整数序列 $s_0,\\ldots,s_n$ 的个数。\n\n对每个 $n\\ge 0$，$a(n)$ 是否等于 $n+2$ 的整数合成中，偶数部分在偶数位置与奇数位置出现次数相等的合成数？",
+      "title": "维斯曼关于平衡整数合成与非负游走的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224845-8BA5-BalancedCompositionsAndNonnegativeWalksFromHeightTwo",
+  "review_scope": {
+    "boundary_cases": "At zero steps there is one walk and one balanced composition of two. For every step count, the allowed height range includes the highest possible height, which is two plus the step count.",
+    "correspondence": {
+      "conclusion": "For every natural step count, the number of these walks equals the number of such balanced compositions.",
+      "correspondence": "An adjacent step in the source is a pair selected by the two finite-index embeddings in Lean. Even and odd one-based positions are the odd and even zero-based index classes, respectively.",
+      "definitions": "The walk is a sequence of natural heights starting at two. The composition is an ordered list of positive parts, balanced when its even parts occur equally often in the two position parities.",
+      "hypotheses": "Each step changes the height by one in either direction. The list of parts sums to two more than the step count, and its first part is at position one.",
+      "reviewer": "site-review-Wj9IFDW6JBLXzAAxqQ7SZeOFzoE9DvrLmYh4YFxBk44",
+      "scope": "The target is the complete balanced-composition conjecture for the sequence beginning at index zero. A separate comment by R. J. Mathar proposes a recurrence for the sequence.",
+      "source_statement": "Gus Wiseman’s March 17, 2018 comment in OEIS A026010 asks whether the walk count defined in the entry is the number of balanced integer compositions of the index plus two."
+    },
+    "dependencies": "The frozen proposition uses Mathlib finite function spaces, finite sets, ordered integer compositions and natural arithmetic. The prior solution is the fixed Trureturing theorem recorded in the Blueprint.",
+    "domains": "Natural numbers index the sequence and serve as heights. The height sequence has one more coordinate than the number of steps, and Mathlib enumerates compositions of the prescribed total.",
+    "nonvacuity": "The increasing walk from two and the ordered sum consisting entirely of ones give qualifying objects on the two sides for every index.",
+    "preparer": "site-publication-abd032a23420b22f5480ddeb81375b8314f15a91",
+    "reviewer": "site-review-Wj9IFDW6JBLXzAAxqQ7SZeOFzoE9DvrLmYh4YFxBk44",
+    "source_sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8",
+    "target_digest": "54ebc2cd627006270882d5b42ba51a9e564fb8281434bc95fa47af8e84d17c94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS entry A026010. Comments, conjecture posted on March 17, 2018.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling is credited for sequence A026010. Gus Wiseman proposed the balanced-composition interpretation on March 17, 2018. Trureturing gives a formal proof of the identity.",
+    "revision": "abd032a23420b22f5480ddeb81375b8314f15a91",
+    "sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8"
+  },
+  "source_digest": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8",
+  "sources": {
+    "README.md": {
+      "sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let walkCount (n : ℕ) : ℕ :=\n    ((Fintype.piFinset (fun _ : Fin (n + 1) => Finset.range (n + 3))).filter\n      (fun v => v 0 = 2 ∧ ∀ i : Fin n,\n        v i.succ + 1 = v i.castSucc ∨ v i.castSucc + 1 = v i.succ)).card\n\n  let balancedCompositionCount (m : ℕ) : ℕ :=\n    ((Finset.univ : Finset (Composition m)).filter (fun c =>\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 0)).card =\n      (Finset.univ.filter (fun i : Fin c.blocks.length =>\n        c.blocks[i.val] % 2 = 0 ∧ i.val % 2 = 1)).card)).card\n  ∀ n : ℕ, walkCount n = balancedCompositionCount (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "54ebc2cd627006270882d5b42ba51a9e564fb8281434bc95fa47af8e84d17c94"
+  },
+  "target_id": "proposition"
+}

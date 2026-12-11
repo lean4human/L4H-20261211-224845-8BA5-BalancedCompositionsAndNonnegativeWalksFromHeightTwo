@@ -24,6 +24,30 @@
           "value": "这个恒等式将从高度二出发的非负单位步游走，与偶数部分在两类奇偶位置上等量出现的整数合成联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero steps there is one walk and one balanced composition of two. For every step count, the allowed height range includes the highest possible height, which is two plus the step count.",
+        "correspondence": {
+          "conclusion": "For every natural step count, the number of these walks equals the number of such balanced compositions.",
+          "correspondence": "An adjacent step in the source is a pair selected by the two finite-index embeddings in Lean. Even and odd one-based positions are the odd and even zero-based index classes, respectively.",
+          "definitions": "The walk is a sequence of natural heights starting at two. The composition is an ordered list of positive parts, balanced when its even parts occur equally often in the two position parities.",
+          "hypotheses": "Each step changes the height by one in either direction. The list of parts sums to two more than the step count, and its first part is at position one.",
+          "reviewer": "site-review-Wj9IFDW6JBLXzAAxqQ7SZeOFzoE9DvrLmYh4YFxBk44",
+          "scope": "The target is the complete balanced-composition conjecture for the sequence beginning at index zero. A separate comment by R. J. Mathar proposes a recurrence for the sequence.",
+          "source_statement": "Gus Wiseman’s March 17, 2018 comment in OEIS A026010 asks whether the walk count defined in the entry is the number of balanced integer compositions of the index plus two."
+        },
+        "dependencies": "The frozen proposition uses Mathlib finite function spaces, finite sets, ordered integer compositions and natural arithmetic. The prior solution is the fixed Trureturing theorem recorded in the Blueprint.",
+        "domains": "Natural numbers index the sequence and serve as heights. The height sequence has one more coordinate than the number of steps, and Mathlib enumerates compositions of the prescribed total.",
+        "evidence": {
+          "audit_sha256": "65ee00e642ff392ab0447325bf0c483e6e0935ff69d68b5525423c047d51873d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1a786e4a010aa654cc747e48a4e9aa03f7d83c66c9b3b2b0f10c533de56b338"
+        },
+        "nonvacuity": "The increasing walk from two and the ordered sum consisting entirely of ones give qualifying objects on the two sides for every index.",
+        "preparer": "site-publication-abd032a23420b22f5480ddeb81375b8314f15a91",
+        "reviewer": "site-review-Wj9IFDW6JBLXzAAxqQ7SZeOFzoE9DvrLmYh4YFxBk44",
+        "source_sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8",
+        "target_digest": "54ebc2cd627006270882d5b42ba51a9e564fb8281434bc95fa47af8e84d17c94"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "abd032a23420b22f5480ddeb81375b8314f15a91",
         "sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54ebc2cd627006270882d5b42ba51a9e564fb8281434bc95fa47af8e84d17c94"
     }
   }
