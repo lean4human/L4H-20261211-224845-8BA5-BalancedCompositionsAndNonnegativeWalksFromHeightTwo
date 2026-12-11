@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224845-8BA5-BalancedCompositionsAndNonnegativeWalksFromHeightTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ count the sequences $s_0,\\ldots,s_n$ of nonnegative integers with $s_0=2$ and $|s_i-s_{i-1}|=1$ for every $1\\le i\\le n$.\n\nIs $a(n)$ equal to the number of integer compositions of $n+2$ whose even parts occur equally often at even and odd positions, for every $n\\ge 0$?",
+          "title": "Wiseman’s conjecture on balanced compositions and nonnegative walks",
+          "value": "The identity connects nonnegative unit-step walks starting at height two to ordered sums whose even parts balance across the two position parities."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $a(n)$ 为满足 $s_0=2$ 且对所有 $1\\le i\\le n$ 均有 $|s_i-s_{i-1}|=1$ 的非负整数序列 $s_0,\\ldots,s_n$ 的个数。\n\n对每个 $n\\ge 0$，$a(n)$ 是否等于 $n+2$ 的整数合成中，偶数部分在偶数位置与奇数位置出现次数相等的合成数？",
+          "title": "维斯曼关于平衡整数合成与非负游走的猜想",
+          "value": "这个恒等式将从高度二出发的非负单位步游走，与偶数部分在两类奇偶位置上等量出现的整数合成联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS entry A026010. Comments, conjecture posted on March 17, 2018.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling is credited for sequence A026010. Gus Wiseman proposed the balanced-composition interpretation on March 17, 2018. Trureturing gives a formal proof of the identity.",
+        "revision": "abd032a23420b22f5480ddeb81375b8314f15a91",
+        "sha256": "e99ea55e834a3c6669d762b7ccd1fd58a4f59b62e5816d2ba7c303588e91ebc8"
+      },
+      "state": "preparing",
+      "target_digest": "54ebc2cd627006270882d5b42ba51a9e564fb8281434bc95fa47af8e84d17c94"
+    }
+  }
 }
